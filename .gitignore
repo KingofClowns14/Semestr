@@ -231,3 +231,4 @@ __pycache__/
 .pytest_cache/
 *.joblib
 !models/.gitkeep
+models/model_info.json
