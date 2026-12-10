@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}История запросов{% endblock %}
+{% block content %}
+  <h2>История расчётов</h2>
+  {% if records %}
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Дата (UTC)</th>
+          <th>Позиций</th>
+          <th>Горячие блюда</th>
+          <th>Загрузка кухни</th>
+          <th>Час пик</th>
+          <th>Расстояние (км)</th>
+          <th>Погода</th>
+          <th>Прогноз (мин)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rec in records %}
+          <tr>
+            <td>{{ rec.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td>{{ rec.input_data.items_count }}</td>
+            <td>{{ 'Да' if rec.input_data.has_hot_dishes else 'Нет' }}</td>
+            <td>{{ rec.input_data.kitchen_load }}</td>
+            <td>{{ 'Да' if rec.input_data.is_peak_hour else 'Нет' }}</td>
+            <td>{{ rec.input_data.distance_km }}</td>
+            <td>{{ rec.input_data.weather.value }}</td>
+            <td>{{ rec.prediction }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>История запросов пока пуста.</p>
+  {% endif %}
+{% endblock %}

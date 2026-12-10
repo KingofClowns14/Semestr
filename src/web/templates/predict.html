@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Расчёт времени доставки{% endblock %}
+{% block content %}
+  <h2>Прогноз времени приготовления и доставки</h2>
+
+  {% if model_info %}
+    <p class="text-muted small">
+      Модель: {{ model_info.name }} (v{{ model_info.version }})
+    </p>
+  {% endif %}
+
+  {% if prediction %}
+    <div class="alert alert-info">
+      Расчётное время доставки: <strong>{{ prediction.prediction }} мин</strong>
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.items_count.label(class="form-label") }}
+      {{ form.items_count(class="form-control") }}
+      {% for error in form.items_count.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <div class="form-check mb-3">
+      {{ form.has_hot_dishes(class="form-check-input") }}
+      {{ form.has_hot_dishes.label(class="form-check-label") }}
+    </div>
+    <div class="mb-3">
+      {{ form.kitchen_load.label(class="form-label") }}
+      {{ form.kitchen_load(class="form-control") }}
+      {% for error in form.kitchen_load.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <div class="form-check mb-3">
+      {{ form.is_peak_hour(class="form-check-input") }}
+      {{ form.is_peak_hour.label(class="form-check-label") }}
+    </div>
+    <div class="mb-3">
+      {{ form.distance_km.label(class="form-label") }}
+      {{ form.distance_km(class="form-control", step="0.1") }}
+      {% for error in form.distance_km.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.weather.label(class="form-label") }}
+      {{ form.weather(class="form-select") }}
+      {% for error in form.weather.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+{% endblock %}
