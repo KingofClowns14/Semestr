@@ -29,6 +29,7 @@ dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "types-wtforms>=3.3.0.20261201",
 ]
 
 [tool.ruff]

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Прогноз доставки — DeliveryTime ML{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Прогноз времени приготовления и доставки</h1>
+    <p class="text-muted mb-0">Заполните параметры заказа, чтобы сервис оценил итоговое время в минутах</p>
+  </div>
+  <a href="{{ url_for('history') }}" class="btn btn-outline-secondary rounded-3">
+    <i class="bi bi-clock-history me-1"></i>История расчётов
+  </a>
+</div>
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-7">
+    <div class="card card-elevated p-4">
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="mb-4">
+          <h2 class="h6 text-uppercase text-muted fw-bold mb-3">
+            <i class="bi bi-bag-check me-2" style="color: var(--brand-primary);"></i>Параметры заказа и кухни
+          </h2>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label for="{{ form.items_count.id }}" class="form-label fw-medium">
+                Позиций в заказе
+              </label>
+              {{ form.items_count(class="form-control" + (" is-invalid" if form.items_count.errors else ""), placeholder="1 - 50", min="1", max="50") }}
+              <input type="range" class="form-range mt-2" min="1" max="50" step="1" data-sync-target="{{ form.items_count.id }}" aria-label="Ползунок позиций">
+              <div class="form-text">От 1 до 50 блюд/товаров</div>
+              {% for error in form.items_count.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="col-sm-6">
+              <label for="{{ form.kitchen_load.id }}" class="form-label fw-medium">
+                Загрузка кухни
+              </label>
+              {{ form.kitchen_load(class="form-control" + (" is-invalid" if form.kitchen_load.errors else ""), placeholder="0 - 200", min="0", max="200") }}
+              <input type="range" class="form-range mt-2" min="0" max="200" step="1" data-sync-target="{{ form.kitchen_load.id }}" aria-label="Ползунок загрузки кухни">
+              <div class="form-text">Текущих заказов в очереди (0 - 200)</div>
+              {% for error in form.kitchen_load.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="col-12">
+              <div class="switch-card">
+                <div class="form-check form-switch mb-0 d-flex align-items-center justify-content-between ps-0">
+                  <div>
+                    <label class="form-check-label fw-medium" for="{{ form.has_hot_dishes.id }}">
+                      <i class="bi bi-fire text-danger me-1"></i> Есть горячие блюда
+                    </label>
+                    <div class="small text-muted">Требуется дополнительное время на приготовление</div>
+                  </div>
+                  {{ form.has_hot_dishes(class="form-check-input ms-3 fs-5", role="switch") }}
+                </div>
+                {% for error in form.has_hot_dishes.errors %}
+                  <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4 opacity-25">
+
+        <div class="mb-4">
+          <h2 class="h6 text-uppercase text-muted fw-bold mb-3">
+            <i class="bi bi-geo-alt me-2" style="color: var(--brand-primary);"></i>Дорожные и погодные условия
+          </h2>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label for="{{ form.distance_km.id }}" class="form-label fw-medium">
+                Расстояние доставки, км
+              </label>
+              {{ form.distance_km(class="form-control" + (" is-invalid" if form.distance_km.errors else ""), placeholder="0.0 - 100.0", min="0", max="100", step="0.1") }}
+              <input type="range" class="form-range mt-2" min="0" max="100" step="0.5" data-sync-target="{{ form.distance_km.id }}" aria-label="Ползунок расстояния">
+              <div class="form-text">От 0.0 до 100.0 км</div>
+              {% for error in form.distance_km.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="col-sm-6">
+              <label for="{{ form.weather.id }}" class="form-label fw-medium">
+                Погодные условия
+              </label>
+              {{ form.weather(class="form-select" + (" is-invalid" if form.weather.errors else "")) }}
+              <div class="form-text">Осадки снижают среднюю скорость курьера</div>
+              {% for error in form.weather.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="col-12">
+              <div class="switch-card">
+                <div class="form-check form-switch mb-0 d-flex align-items-center justify-content-between ps-0">
+                  <div>
+                    <label class="form-check-label fw-medium" for="{{ form.is_peak_hour.id }}">
+                      <i class="bi bi-traffic-cone text-warning me-1"></i> Час пик
+                    </label>
+                    <div class="small text-muted">Высокая загруженность дорог и спрос на курьеров</div>
+                  </div>
+                  {{ form.is_peak_hour(class="form-check-input ms-3 fs-5", role="switch") }}
+                </div>
+                {% for error in form.is_peak_hour.errors %}
+                  <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-brand w-100 py-2 fs-6">
+          <i class="bi bi-calculator me-2"></i>Рассчитать время доставки
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    {% if prediction %}
+      <div class="prediction-hero p-4 shadow">
+        <div class="d-flex align-items-center gap-2 text-uppercase small fw-semibold text-white-50 mb-2">
+          <i class="bi bi-lightning-charge-fill text-warning"></i>
+          Результат прогноза
+        </div>
+        <div class="d-flex align-items-baseline gap-2 mb-2">
+          <span class="prediction-value">{{ "%.1f"|format(prediction.prediction) }}</span>
+          <span class="fs-4 text-white-50 fw-medium">мин.</span>
+        </div>
+        <p class="small text-white-50 mb-0">
+          Оценка включает время приготовления на кухне и дорогу курьера. Запись автоматически сохранена в вашей истории.
+        </p>
+      </div>
+    {% else %}
+      <div class="card card-elevated p-4 text-center">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light mx-auto mb-3" style="width: 56px; height: 56px;">
+          <i class="bi bi-hourglass-split fs-4 text-secondary"></i>
+        </div>
+        <h2 class="h6 fw-bold mb-1">Ожидание расчёта</h2>
+        <p class="small text-muted mb-0">
+          Укажите параметры заказа слева и нажмите «Рассчитать время доставки», чтобы получить прогноз времени.
+        </p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}История прогнозов — DeliveryTime ML{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">История прогнозов</h1>
+    <p class="text-muted mb-0">Последние 50 расчётов времени доставки вашего аккаунта</p>
+  </div>
+  <a href="{{ url_for('predict') }}" class="btn btn-brand">
+    <i class="bi bi-plus-lg me-1"></i>Новый прогноз
+  </a>
+</div>
+
+{% if records %}
+  <div class="card card-elevated overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover table-modern align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Дата и время</th>
+            <th>Позиций</th>
+            <th>Горячие блюда</th>
+            <th>Загрузка кухни</th>
+            <th>Час пик</th>
+            <th>Дистанция</th>
+            <th>Погода</th>
+            <th class="text-end pe-4">Прогноз</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rec in records %}
+            <tr>
+              <td class="ps-4 text-nowrap small text-muted">
+                {% if rec.created_at is string %}
+                  {{ rec.created_at }}
+                {% else %}
+                  {{ rec.created_at.strftime('%d.%m.%Y %H:%M') }}
+                {% endif %}
+              </td>
+              <td class="fw-medium">{{ rec.input_data.items_count }} шт.</td>
+              <td>
+                {% if rec.input_data.has_hot_dishes %}
+                  <span class="badge rounded-pill text-bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25">
+                    <i class="bi bi-fire me-1"></i>Да
+                  </span>
+                {% else %}
+                  <span class="badge rounded-pill text-bg-secondary bg-opacity-10 text-secondary border">Нет</span>
+                {% endif %}
+              </td>
+              <td>{{ rec.input_data.kitchen_load }}</td>
+              <td>
+                {% if rec.input_data.is_peak_hour %}
+                  <span class="badge rounded-pill text-bg-warning bg-opacity-25 text-dark">
+                    <i class="bi bi-clock-fill me-1"></i>Да
+                  </span>
+                {% else %}
+                  <span class="badge rounded-pill text-bg-light text-muted border">Нет</span>
+                {% endif %}
+              </td>
+              <td>{{ "%.1f"|format(rec.input_data.distance_km) }} км</td>
+              <td>
+                {% set w = rec.input_data.weather.value %}
+                {% if w == 'clear' %}
+                  <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success border border-success border-opacity-25">
+                    <i class="bi bi-sun me-1"></i>Ясно<span class="visually-hidden"> {{ w }}</span>
+                  </span>
+                {% elif w == 'rain' %}
+                  <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">
+                    <i class="bi bi-cloud-rain me-1"></i>Дождь<span class="visually-hidden"> {{ w }}</span>
+                  </span>
+                {% elif w == 'snow' %}
+                  <span class="badge rounded-pill text-bg-info bg-opacity-10 text-info border border-info border-opacity-25">
+                    <i class="bi bi-snow me-1"></i>Снег<span class="visually-hidden"> {{ w }}</span>
+                  </span>
+                {% else %}
+                  <span class="badge rounded-pill text-bg-secondary">{{ w }}</span>
+                {% endif %}
+              </td>
+              <td class="text-end pe-4 text-nowrap">
+                <span class="fw-bold fs-6" style="color: var(--brand-primary);">
+                  {{ "%.1f"|format(rec.prediction) }} мин
+                </span>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <div class="card card-elevated p-5 text-center">
+    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light mx-auto mb-3" style="width: 68px; height: 68px;">
+      <i class="bi bi-inbox fs-2 text-secondary"></i>
+    </div>
+    <h2 class="h5 fw-bold mb-2">История пока пуста</h2>
+    <p class="text-muted mb-4 mx-auto" style="max-width: 420px;">
+      Вы ещё не сделали ни одного расчёта. Перейдите на страницу прогноза, чтобы оценить время доставки первого заказа.
+    </p>
+    <div>
+      <a href="{{ url_for('predict') }}" class="btn btn-brand px-4">
+        <i class="bi bi-magic me-2"></i>Сделать первый прогноз
+      </a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

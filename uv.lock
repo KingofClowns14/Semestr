@@ -1533,6 +1533,7 @@ dev = [
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "ruff" },
+    { name = "types-wtforms" },
 ]
 
 [package.metadata]
@@ -1558,6 +1559,7 @@ dev = [
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.6" },
+    { name = "types-wtforms", specifier = ">=3.3.0.20261201" },
 ]
 
 [[package]]
@@ -1670,6 +1672,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz", hash = "sha256:b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81", size = 204435, upload-time = "2026-11-24T07:21:10.422Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl", hash = "sha256:a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1", size = 55467, upload-time = "2026-11-24T07:21:11.239Z" },
+]
+
+[[package]]
+name = "types-wtforms"
+version = "3.3.0.20261201"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "markupsafe" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1a/8f/e8293b2dc428c1be1785c1772f8f3d4ed0a99c578719644c3e9a95792243/types_wtforms-3.3.0.20261201.tar.gz", hash = "sha256:8ec965bb79526fcff07ea4e46e2ba2792a8e87057451797c39a98e62619ee8f5", size = 20402, upload-time = "2026-12-01T18:12:36.236Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/aa/8a/b88d38763fa160e3a1ecc5b2e764ef98e45cbb081e3e9e4b964a68cb6468/types_wtforms-3.3.0.20261201-py3-none-any.whl", hash = "sha256:89b7c8f5344ddf69a431c8a5a08c51c85ef2534d35f1e340ada77c44623e0399", size = 28084, upload-time = "2026-12-01T18:12:35.497Z" },
 ]
 
 [[package]]
