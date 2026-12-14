@@ -107,6 +107,13 @@ ____
 ____
 
 ## Описание страниц интерфейса
+![Регистрация](screenshots/regist.png)
+
+![Логирование](screenshots/login.png)
+
+![Главная страница](screenshots/predict.png)
+
+![История расчёта](screenshots/history.png)
 
 Веб-приложение работает на http://localhost:5000. Интерфейс построен на едином базовом шаблоне base.html с контрастной навигационной панелью, подвалом, закрываемыми Flash-уведомлениями и кастомной темой оформления (style.css, main.js, Bootstrap 5 и Bootstrap Icons):
 
